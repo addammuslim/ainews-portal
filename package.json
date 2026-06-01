@@ -1,0 +1,43 @@
+{
+  "name": "ainews-portal",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "automation": "ts-node scripts/automation.ts",
+    "db:setup": "ts-node supabase/setup.ts"
+  },
+  "dependencies": {
+    "next": "^15.0.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "@supabase/supabase-js": "^2.45.0",
+    "@supabase/ssr": "^0.5.0",
+    "openai": "^4.67.0",
+    "cloudinary": "^2.5.0",
+    "rss-parser": "^3.13.0",
+    "slugify": "^1.6.6",
+    "date-fns": "^4.1.0",
+    "date-fns-tz": "^3.1.3",
+    "sharp": "^0.33.5",
+    "zod": "^3.23.8",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.6.0",
+    "tailwindcss": "^3.4.14",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "eslint": "^9.13.0",
+    "eslint-config-next": "^15.0.0",
+    "ts-node": "^10.9.2",
+    "@types/rss-parser": "^3.13.0"
+  }
+}

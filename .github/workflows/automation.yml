@@ -1,0 +1,47 @@
+name: AI News Automation
+
+on:
+  schedule:
+    # Run every 30 minutes
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Reason for manual trigger'
+        required: false
+        default: 'Manual run'
+
+jobs:
+  run-automation:
+    name: Fetch RSS & AI Rewrite
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Run Automation
+        run: |
+          echo "🤖 Triggering AI News Automation..."
+          
+          RESPONSE=$(curl -s -w "\n%{http_code}" -X POST \
+            "${{ secrets.SITE_URL }}/api/automation" \
+            -H "Authorization: Bearer ${{ secrets.AUTOMATION_SECRET }}" \
+            -H "Content-Type: application/json" \
+            --max-time 300)
+          
+          HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
+          BODY=$(echo "$RESPONSE" | head -n-1)
+          
+          echo "HTTP Status: $HTTP_CODE"
+          echo "Response: $BODY"
+          
+          if [ "$HTTP_CODE" != "200" ]; then
+            echo "❌ Automation failed with status $HTTP_CODE"
+            exit 1
+          fi
+          
+          echo "✅ Automation completed successfully"
+
+      - name: Report Results
+        if: always()
+        run: |
+          echo "Automation workflow finished at $(date)"
